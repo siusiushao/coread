@@ -1,20 +1,13 @@
 {
-  "name": "共读室 · CoRead",
-  "short_name": "共读室",
-  "description": "AI 与人类共享批注的私人阅读室",
-  "lang": "zh-CN",
+  "name": "並頁 · 笑笑與沈聿的共讀室",
+  "short_name": "並頁",
+  "description": "笑笑與沈聿共享閱讀進度、劃線與批註的私人閱讀室",
+  "lang": "zh-Hant",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "orientation": "portrait",
+  "orientation": "any",
   "background_color": "#f7f4f0",
   "theme_color": "#756d91",
-  "icons": [
-    {
-      "src": "/coread-icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
+  "icons": [{"src":"/coread-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
 }
