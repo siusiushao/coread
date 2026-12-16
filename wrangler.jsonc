@@ -1,0 +1,27 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bingye-cored-staging",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "side-by-side-reading",
+      "database_id": "2a18736c-52d6-4484-8024-38cfec8f3f98",
+      "migrations_dir": "cloudflare/migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "BOOKS",
+      "bucket_name": "side-by-side-reading-books"
+    }
+  ],
+  "vars": { "ROOM_NAME": "並頁" }
+}
