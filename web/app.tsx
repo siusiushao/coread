@@ -1,10 +1,11 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import StudyApp from './StudyApp';
+import FutureGarden from './FutureGarden';
 import { enableTraditionalChineseUI } from './traditional-ui';
 
 const root = createRoot(document.getElementById('root')!);
-root.render(<StudyApp />);
+root.render(<><StudyApp /><FutureGarden /></>);
 
 requestAnimationFrame(() => enableTraditionalChineseUI());
 
