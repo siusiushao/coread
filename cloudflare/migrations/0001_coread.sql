@@ -1,0 +1,8 @@
+PRAGMA foreign_keys=ON;
+CREATE TABLE IF NOT EXISTS coread_books(id INTEGER PRIMARY KEY AUTOINCREMENT,title TEXT NOT NULL,total_paragraphs INTEGER NOT NULL DEFAULT 0,cover_image TEXT,source_key TEXT,source_name TEXT,source_type TEXT,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS coread_paragraphs(id INTEGER PRIMARY KEY AUTOINCREMENT,book_id INTEGER NOT NULL REFERENCES coread_books(id) ON DELETE CASCADE,idx INTEGER NOT NULL,content TEXT NOT NULL,UNIQUE(book_id,idx));
+CREATE TABLE IF NOT EXISTS coread_comments(id INTEGER PRIMARY KEY AUTOINCREMENT,book_id INTEGER NOT NULL REFERENCES coread_books(id) ON DELETE CASCADE,paragraph_idx INTEGER NOT NULL,sel_start_idx INTEGER,sel_end_idx INTEGER,sel_end_para_idx INTEGER,selected_text TEXT,from_who TEXT NOT NULL DEFAULT '笑笑',content TEXT NOT NULL,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,reply_to INTEGER REFERENCES coread_comments(id) ON DELETE CASCADE);
+CREATE TABLE IF NOT EXISTS coread_progress(book_id INTEGER PRIMARY KEY REFERENCES coread_books(id) ON DELETE CASCADE,paragraph_idx INTEGER,paragraph_offset INTEGER NOT NULL DEFAULT 0,display_page INTEGER,last_opened_at TEXT,updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS coread_pagination(book_id INTEGER PRIMARY KEY REFERENCES coread_books(id) ON DELETE CASCADE,source_paragraph_count INTEGER NOT NULL,paragraph_ids TEXT NOT NULL,breaks TEXT NOT NULL,viewport TEXT,updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE INDEX IF NOT EXISTS coread_comments_book ON coread_comments(book_id,paragraph_idx,created_at);
+CREATE INDEX IF NOT EXISTS coread_paragraphs_book ON coread_paragraphs(book_id,idx);
